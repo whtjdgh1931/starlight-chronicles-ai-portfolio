@@ -1,21 +1,68 @@
 # Starlight Chronicles
 
-**조성호 · 1인 개발 · Unity / C# · Windows 2D 액션 RPG**
-
-몬스터를 사냥해 장비를 얻고, 장착하거나 강화한 뒤 혼자 또는 다른 플레이어와 보스에 도전합니다. 전투와 성장 흐름, 협동 플레이, 캐릭터 저장을 구현했습니다. 개발 과정에서 Codex를 활용해 기존 코드의 영향을 조사하고, 기능 구현과 검증 도구 제작을 진행했습니다.
-
-[GDD v4.1 통합본 요약](docs/GAME_DESIGN.md) · [시연 영상](https://youtu.be/G9FgYX6wWyw) · [게임 실행](#게임-실행) · [Unity 데모 실행](#unity-데모-실행) · [공개 C# 소스](Source/Assets/01_Scripts) · [코드 안내](docs/CODE_GUIDE.md) · [AI 활용 사례](#ai-활용-사례) · [검증 기록](#검증-기록)
+**AI 활용 게임 개발 포트폴리오 · 조성호 · 1인 기획·개발 · Unity / C#**
 
 ## 포트폴리오 문서
 
-[포트폴리오 PDF 열기](docs/portfolio/Starlight_Chronicles_Portfolio.pdf) · [AI 포트폴리오 PPTX 다운로드](docs/portfolio/Starlight_Chronicles_AI_Portfolio.pptx?raw=true)
+**[PDF 보기 · 17쪽](docs/portfolio/Starlight_Chronicles_Portfolio.pdf?raw=true)** · **[PPTX 다운로드 · GIF 포함](docs/portfolio/Starlight_Chronicles_AI_Portfolio.pptx?raw=true)** · [플레이 영상](https://youtu.be/G9FgYX6wWyw) · [Windows 빌드](#게임-실행)
 
-게임 흐름과 주요 기능, Codex를 활용한 개발용 에디터 도구 제작, 저장·복원 문제 해결, AI 배경·전투 애니메이션 제작, 협동 전투 구현을 정리한 발표 자료입니다.
+협동 보스전에서 참가자의 공격이 늦게 보이는 문제를 어떻게 풀었는지, Codex가 제안한 방법 중 무엇을 채택하고 보류했는지 정리했습니다. 기획서와 코드 대조, 전투 이미지 제작, 저장 오류 재현 과정도 함께 담았습니다.
 
-| 자료 | 형식 | 링크 |
+<p align="center">
+  <a href="https://youtu.be/G9FgYX6wWyw"><img src="docs/portfolio/Title.png" width="640" alt="Starlight Chronicles 타이틀 화면을 누르면 YouTube 플레이 영상이 열립니다"></a>
+</p>
+
+## 프로젝트 개요
+
+몬스터를 사냥해 얻은 장비를 강화하고, 키운 캐릭터로 혼자 또는 다른 플레이어와 보스에 도전하는 Windows용 2D 횡스크롤 액션 RPG입니다. 메이플스토리의 이동과 성장 방식을 참고한 개인 프로젝트입니다.
+
+- **개발 환경**　Unity 6000.4.8f1 · C# · Netcode for GameObjects · Lobby · Relay · Google Sheets
+- **기획 자료**　[기획 요약](docs/GAME_DESIGN.md) · [GDD v4.1 통합본](docs/Project_Maple_Legacy_GDD_v4_1_Detailed.pdf) · [개정 부록](docs/Project_Maple_Legacy_GDD_v4_1_Amendment.md)
+- **구현 자료**　[공개 C# 소스 300개](Source/Assets) · [코드 안내](docs/CODE_GUIDE.md) · [Unity 데모](#unity-데모-실행) · [외부 리소스](docs/THIRD_PARTY_RESOURCES.md)
+
+## AI 활용 사례
+
+### 협동 전투에서 공격 동작을 어디까지 먼저 보여 줄까
+
+방장 화면에서는 자연스러웠던 공격이 참가자 화면에서는 늦게 시작됐습니다. Codex는 입력 직후 참가자 화면에 공격 동작을 먼저 보여 주는 방법을 제안했습니다. 이동 중에 검기를 쏘면 화면에 보이는 캐릭터와 서버가 정한 발사 위치가 어긋날 수 있어, 먼저 표시할 동작을 좁혔습니다.
+
+| 검토한 방법 | 결정과 이유 |
+| --- | --- |
+| 공격 동작 먼저 표시 | 검기가 없는 기본 공격의 [준비 자세](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs#L733-L741)만 먼저 보여 줍니다. 공격 실행과 피해는 서버가 확정합니다. |
+| 위치 보간 시간 단축 | 참가자가 직접 조작하는 캐릭터만 [위치 보간 상한](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs#L228-L235)을 0.10초에서 [0.04초](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs#L64)로 낮췄습니다. |
+| 이동 예측과 서버 보정 | 예측 위치가 서버의 판정과 다를 때 위치를 다시 맞추는 처리가 필요해 보류했습니다. |
+
+### 기획부터 재검사까지
+
+| 발표 자료 | AI에 요청한 작업 | 직접 판단하고 확인한 내용 |
 | --- | --- | --- |
-| Starlight Chronicles 포트폴리오 | PDF · 웹 열람 | [열기](docs/portfolio/Starlight_Chronicles_Portfolio.pdf) |
-| Starlight Chronicles AI 포트폴리오 | PowerPoint | [PPTX 다운로드](docs/portfolio/Starlight_Chronicles_AI_Portfolio.pptx?raw=true) |
+| 5–6쪽 · 기획 | 기획서의 캐릭터 참가 조건과 경험치 이월 규칙을 코드와 대조 | [캐릭터 저장 시점](Source/Assets/01_Scripts/Network/NetworkSessionController.cs#L665-L694)과 여러 레벨이 오를 때마다 [초과 경험치의 90%](Source/Assets/01_Scripts/Constants.cs#L81)를 [이월하는 반복문](Source/Assets/01_Scripts/Player/Stat/PlayerStat.cs#L227-L233) 확인 |
+| 9–11쪽 · 전투와 배경 | 보스의 베기 동작을 6장에서 14장으로 세분화하고 채도와 대비를 낮춘 원경 생성 | 전체 동작 0.7초와 타격 시점 0.3초 유지. 기존 발판이 새 배경과 구분되는지 미리보기에서 확인 |
+| 12–14쪽 · 개발 도구 | 몬스터의 탐지 범위와 추적 대상을 표시하고 퀘스트 검사 도구 구현 | [기존 탐지 결과만 읽어 표시](Source/Assets/01_Scripts/Debug/MonsterDetectionDebugger.cs#L19-L62). [에디터에서 저장 실패와 재시도 재현](Source/Assets/01_Scripts/Debug/QuestValidation/Editor/QuestValidationRunner.cs#L729-L773) 후 별도 Unity 자동 검사로 보상 중복 여부 확인 |
+| 15–16쪽 · 저장 복원 | 같은 저장을 불러올 때마다 최대 HP가 400씩 늘어나는 원인 추적 | [직업별 기본 능력치](Source/Assets/01_Scripts/Player/Stat/PlayerStat.cs#L317-L325)부터 다시 계산하도록 변경. 장비 조건을 바꿔 재검사 |
+
+## 검증 기록
+
+**이동과 점프 · 8쪽**
+
+같은 PC에서 Unity Editor와 Player 2를 연결했습니다. 참가자 입력을 Unity에 넣은 뒤 해당 방향으로 0.1유닛 이동할 때까지 설정별로 3회 측정한 중앙값입니다.
+
+| 참가자 동작 | 보간 상한 0.10초 | 보간 상한 0.04초 |
+| --- | ---: | ---: |
+| 좌우 이동 | 127 ms | 98 ms |
+| 점프 | 66 ms | 53 ms |
+
+키보드 입력과 모니터 표시 시간은 측정 범위에서 제외했습니다. 외부망에서의 반응 시간은 별도 확인이 필요합니다.
+
+**능력치 복원 · 15–16쪽**
+
+장비가 없는 5레벨 캐릭터의 최대 HP가 저장 직전 550에서 2회차 복원 시 950, 3회차에는 1,350으로 증가했습니다. 수정 후 미착용, 일반 장비 3부위, 3단계 강화 장비 3부위에서 2·3회차를 비교한 6건 모두 저장 직전 능력치와 일치했습니다.
+
+[개발 중 검사 기록](docs/VERIFICATION.md) · [QA 포트폴리오와 통합 보고서](https://github.com/whtjdgh1931/starlight-chronicles-code-samples#검증-기록)
+
+## 핵심 게임 구현
+
+[협동 입력과 서버 판정](01-coop-input.md) · [보스 공격 예고와 발사 경로](02-boss-telegraph.md) · [전투 보상 저장과 재시도](03-battle-result-save.md) · [클라이언트 개발 포트폴리오](https://github.com/whtjdgh1931/starlight-chronicles-code-samples)
 
 ## 게임 실행
 
@@ -26,77 +73,10 @@
 
 외부 리소스와 글꼴 라이선스 고지는 ZIP의 `THIRD-PARTY-NOTICES.txt`를 참고하세요.
 
-## 프로젝트 개요
-
-| 항목 | 내용 |
-| --- | --- |
-| 게임 흐름 | 사냥 → 장비 획득·강화 → 싱글 또는 협동 보스전 |
-| 기획·개발 | 조성호. 게임 규칙과 플레이 기대 동작, 개발 범위, 검증 기준 설정 |
-| 개발 환경 | Windows, Unity 6000.4.8f1, C#, Git, Codex |
-| 사용 기술 | Unity Netcode for GameObjects, Lobby·Relay, Google Sheets 기반 데이터 로딩 |
-| 공개 자료 | 포트폴리오 PDF·PPTX, GDD v4.1 통합본 요약, Windows 실행 빌드, C# 소스 300개, 구현 해설, 독립 Unity 데모, 검증 기록 |
-
-## AI 활용 사례
-
-### 1. 협동 전투에서 내 타격음 구분
-
-여러 사람이 동시에 공격하면 다른 플레이어의 효과음에 내 타격음이 묻힐 수 있다고 봤습니다. 내 공격이 맞았는지 소리로 구분할 수 있도록, 본인과 다른 참가자의 재생 채널을 나누고 원격 효과음의 음량을 낮췄습니다. 타격음의 재생 간격을 관리하고 채널이 모두 사용 중이면 새 효과음만 생략합니다.
-
-- **제가 정한 기준** — 내 타격음을 구별할 수 있고, 다른 참가자의 전투음도 들려야 합니다.
-- **Codex 활용** — 기존 효과음 호출 경로를 조사하고, 오디오 소스 선택과 재생 제한을 구현하는 데 활용했습니다.
-- **확인 범위** — 채널 분리, 감쇠, 간격 제한은 코드에서 확인했습니다. 실제 다인 전투에서 같은 장면과 기기 음량을 기준으로 한 청취 비교는 후속 검증입니다.
-
-[CombatSoundPlayer.Play() · 채널 선택과 음량 적용](Source/Assets/01_Scripts/Audio/CombatSoundPlayer.cs#L34-L67)
-
-### 2. 퀘스트 저장 실패를 재현하는 Unity Inspector 도구
-
-퀘스트 보상을 확인할 때마다 사냥과 수집을 되풀이해야 했습니다. 전용 슬롯과 퀘스트를 선택하면 기존 게임 API로 수락·처치·보상 요청을 실행할 수 있도록 `QuestTester`를 만들었습니다. 저장을 한 번 실패시킨 뒤 저장만 다시 시도하고, 전후 스냅샷과 파일을 비교해 보상이 중복되는지 확인하도록 구성했습니다.
-
-- **제가 정한 기준** — 저장 재시도에서 보상 수령 요청을 다시 보내지 않습니다. 전후 골드·아이템과 퀘스트 상태를 비교할 수 있어야 합니다.
-- **Codex 활용** — 기존 퀘스트·저장 코드 조사, Inspector 실행 버튼, 실패 주입과 스냅샷 비교 구현에 활용했습니다.
-- **확인 범위** — Inspector에서 수동 실행하는 개발 도구입니다. 도구 자체의 Play Mode 검증과 시간 절감 측정은 후속 항목입니다.
-
-[QuestTesterEditor · Inspector 진입점](Source/Assets/01_Scripts/Debug/QuestValidation/Editor/QuestTesterEditor.cs) · [QuestValidationRunner.VerifySaveRetry() · 실패와 재시도 비교](Source/Assets/01_Scripts/Debug/QuestValidation/Editor/QuestValidationRunner.cs#L751)
-
-### AI와 작업하는 순서
-
-1. **재현 조건 결정** — 현재 동작, 기대 동작, 유지해야 할 처리를 먼저 적습니다.
-2. **기존 코드 조사** — Codex로 관련 클래스와 실제 호출 위치를 찾고 영향 범위를 확인합니다.
-3. **변경 범위 선택** — 기존 API를 사용할 수 있는지 검토하고 구현 범위를 정합니다. 프로젝트의 `AGENTS.md`에 코드 위치와 변경·검증 규칙을 기록했습니다.
-4. **결과 확인** — 변경 내역과 검사 결과를 대조하고, 코드로 확인한 동작과 Unity에서 실행해 본 동작의 범위를 기록합니다.
-
-요청 예시 · “전용 슬롯에서 퀘스트를 선택해 기존 API로 보상을 수령할 수 있게 해줘. 저장을 한 번 실패시킨 뒤에는 저장만 다시 시도하고, 골드·아이템과 퀘스트 상태를 전후로 비교할 수 있어야 해.”
-
-타이틀·보스맵 배경과 일부 전투 이미지에는 이미지 생성을 활용했습니다. 일부 전투 효과음은 AI의 도움을 받아 작성한 코드로 로컬에서 합성했습니다. 외부 에셋과 라이브러리는 원본 배포처를 표기했습니다. [리소스 출처](docs/THIRD_PARTY_RESOURCES.md)
-
-## 핵심 게임 구현
-
-공개 소스 300개를 [Source/Assets/01_Scripts](Source/Assets/01_Scripts)에서 볼 수 있습니다. Windows 게임은 위 실행 빌드로, 보스 예고의 동작은 이 저장소의 독립 Unity 데모로 확인할 수 있습니다. [코드와 구현 해설 읽는 순서](docs/CODE_GUIDE.md)
-
-| 기능 | 구현 내용과 코드 |
-| --- | --- |
-| 협동 입력과 서버 판정 | 참가자는 기본 공격을 입력하면 본인 화면에서 준비 자세를 먼저 봅니다. 공격 실행과 피해는 서버가 확정합니다. 참가자 본인의 이동·점프 최대 위치 보간 설정은 0.10초에서 0.04초로 조정했습니다. [입력 처리 발췌](01-coop-input.md) |
-| 보스 공격 예고 | 발사 위치와 각 탄의 방향을 확정해 최종 예고와 실제 투사체에 함께 사용합니다. 중간 조준에는 전송 간격을 적용하고 최종 예고는 바로 보냅니다. [공격 예고 발췌](02-boss-telegraph.md) |
-| 전투 결과와 저장 | 서버가 보스의 현재·최대 체력을 동기화합니다. 전투 결과는 동일한 결과 ID의 중복 처리를 막고, 저장 실패 시 동일 스냅샷으로 재시도합니다. 보상 저장 후에는 보스 로비로 복귀하는 경로를 구현했습니다. [보스 상태](Source/Assets/01_Scripts/Network/NetworkBossController.cs#L19) · [결과 저장 발췌](03-battle-result-save.md) · [로비 복귀](Source/Assets/01_Scripts/Manager/PlaySessionController.cs#L168) |
-| 원격 데이터와 백업 복원 | Google Sheets 로딩 실패 시 유효한 로컬 캐시, 내장 기본값 순으로 확인합니다. 캐릭터 본 파일이 손상되면 백업을 읽고, 백업으로 복구한 직후의 저장이 실패해도 정상 백업을 보존합니다. [DataManager](Source/Assets/01_Scripts/Manager/DataManager.cs) · [SaveFileStorage](Source/Assets/01_Scripts/Save/SaveFileStorage.cs) |
-
-## 검증 기록
-
-다음은 개발 중 해당 작업본에서 수행한 격리 검사 결과입니다.
-
-| 검증 | 확인한 내용 |
-| --- | --- |
-| 저장·복구 | Unity Editor 격리 검사 48건 통과. 본 파일 손상 후 백업 복구와 복구 직후 쓰기 실패 시 정상 백업 보존을 확인했습니다. |
-| 보스 공격 | 실제 프리팹을 사용한 격리 검사에서 최종 예고 방향과 투사체 발사 방향이 일치하는지 확인했습니다. |
-| 네트워크 예고 | 로컬 UDP 지연 120±20ms, 손실률 5% 설정에서 최종 예고를 147.4ms 후 수신했습니다. 해당 검사에서 발사점·방향·숨김 상태가 일치했습니다. |
-| 참가자 입력 | 격리 프리팹에서 공격 준비 자세의 즉시 표시와 연타 중복 방지를 확인했습니다. 0.04초는 위치 보간 설정값입니다. |
-
-최신 빌드에서는 외부망 2인 전체 전투와 재접속, 실제 입력부터 화면 반응까지의 시간, 다인 전투음 청취가 후속 검증 항목입니다. [공개 검증 기록](docs/VERIFICATION.md)
-
 ## Unity 데모 실행
 
 1. 이 저장소를 내려받아 Unity Hub에 [UnityDemo](UnityDemo) 폴더를 추가합니다.
 2. Unity **6000.4.8f1**에서 `Assets/Scenes/PortfolioDemo.unity`를 열고 Play를 누릅니다.
 3. **Start boss attack**을 눌러 조준을 시작합니다. 분홍색 예고가 플레이어 위치를 추적하고 금색으로 바뀌면 경로가 확정됩니다. **Lane** 버튼으로 경로를 벗어나 회피할 수 있습니다.
 
-예고·경로 확정·회피를 확인할 수 있는 독립 데모입니다. 외부 에셋이나 서비스 계정 없이 Unity 기본 GUI로 실행할 수 있습니다. [데모 폴더](UnityDemo)
+이 데모는 보스의 조준과 회피만 따로 실행할 수 있도록 Unity 기본 GUI로 제작했습니다. 전체 게임은 위 Windows 빌드에서 플레이할 수 있습니다.
