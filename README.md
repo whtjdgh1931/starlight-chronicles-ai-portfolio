@@ -2,11 +2,11 @@
 
 **AI 활용 게임 개발 포트폴리오 · 조성호 · 1인 기획·개발 · Unity / C#**
 
-**[PDF 보기 · 17쪽](docs/portfolio/Starlight_Chronicles_Portfolio.pdf)** · [PDF 다운로드](docs/portfolio/Starlight_Chronicles_Portfolio.pdf?raw=true) · **[PPTX 다운로드 · GIF 3개 포함](docs/portfolio/Starlight_Chronicles_AI_Portfolio.pptx?raw=true)** · [플레이 영상](https://youtu.be/G9FgYX6wWyw) · [Windows 빌드](#게임-실행)
+**[PDF 보기 · 17쪽](docs/portfolio/Starlight_Chronicles_Portfolio.pdf)** · [PDF 다운로드](docs/portfolio/Starlight_Chronicles_Portfolio.pdf?raw=true) · **[PPTX 다운로드 · 17.5 MB · GIF 3개](docs/portfolio/Starlight_Chronicles_AI_Portfolio.pptx?raw=true)** · [플레이 영상](https://youtu.be/G9FgYX6wWyw) · [Windows 빌드](#게임-실행)
 
 협동 보스전에서 참가자의 입력에 더 빠르게 반응하려면 어떤 동작을 먼저 보여 줘도 될까요? **7–8쪽**에는 Codex와 대안을 비교한 대화와 적용 후 측정 결과를, **12–14쪽**에는 몬스터의 추적 대상을 표시하고 퀘스트 보상 조건을 재현하는 도구를 담았습니다.
 
-PDF의 목차와 코드 링크는 내려받은 파일에서, GIF는 PowerPoint 슬라이드 쇼에서 확인할 수 있습니다.
+PDF를 내려받으면 **2쪽 목차**와 본문 상단 메뉴에서 원하는 장으로 이동할 수 있습니다. **3쪽**의 YouTube와 GitHub 로고는 플레이 영상과 기획서·코드로 연결됩니다. GIF는 PowerPoint 슬라이드 쇼에서 재생됩니다.
 
 <p align="center">
   <a href="https://youtu.be/G9FgYX6wWyw"><img src="docs/portfolio/Title.png" width="640" alt="Starlight Chronicles 타이틀 화면을 누르면 YouTube 플레이 영상이 열립니다"></a>
@@ -74,7 +74,7 @@ PDF의 목차와 코드 링크는 내려받은 파일에서, GIF는 PowerPoint �
 
 ## 핵심 게임 구현
 
-[협동 입력과 서버 판정](01-coop-input.md) · [보스 공격 예고와 발사 경로](02-boss-telegraph.md) · [전투 보상 저장과 재시도](03-battle-result-save.md) · [클라이언트 개발 포트폴리오](https://github.com/whtjdgh1931/starlight-chronicles-code-samples)
+[협동 입력과 서버 판정](01-coop-input.md) · [보스 공격 예고와 발사 경로](02-boss-telegraph.md) · [전투 보상 저장과 재시도](03-battle-result-save.md) · [클라이언트 개발 포트폴리오](https://github.com/whtjdgh1931/starlight-chronicles-code-samples) · [세 프로젝트 통합 포트폴리오 · PDF 55쪽](https://github.com/whtjdgh1931/starlight-chronicles-code-samples/blob/main/docs/portfolio/Jo_Seongho_Combined_Portfolio.pdf)
 
 ## 게임 실행
 
