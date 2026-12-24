@@ -2,11 +2,11 @@
 
 **AI 활용 게임 개발 포트폴리오 · 조성호 · 1인 기획·개발 · Unity / C#**
 
-## 포트폴리오 문서
+**[PDF 보기 · 17쪽](docs/portfolio/Starlight_Chronicles_Portfolio.pdf)** · [PDF 다운로드](docs/portfolio/Starlight_Chronicles_Portfolio.pdf?raw=true) · **[PPTX 다운로드 · GIF 3개 포함](docs/portfolio/Starlight_Chronicles_AI_Portfolio.pptx?raw=true)** · [플레이 영상](https://youtu.be/G9FgYX6wWyw) · [Windows 빌드](#게임-실행)
 
-**[PDF 보기 · 17쪽](docs/portfolio/Starlight_Chronicles_Portfolio.pdf?raw=true)** · **[PPTX 다운로드 · GIF 포함](docs/portfolio/Starlight_Chronicles_AI_Portfolio.pptx?raw=true)** · [플레이 영상](https://youtu.be/G9FgYX6wWyw) · [Windows 빌드](#게임-실행)
+협동 보스전에서 참가자의 입력에 더 빠르게 반응하려면 어떤 동작을 먼저 보여 줘도 될까요? **7–8쪽**에는 Codex와 대안을 비교한 대화와 적용 후 측정 결과를, **12–14쪽**에는 몬스터의 추적 대상을 표시하고 퀘스트 보상 조건을 재현하는 도구를 담았습니다.
 
-협동 보스전에서 참가자의 공격이 늦게 보이는 문제를 어떻게 풀었는지, Codex가 제안한 방법 중 무엇을 채택하고 보류했는지 정리했습니다. 기획서와 코드 대조, 전투 이미지 제작, 저장 오류 재현 과정도 함께 담았습니다.
+PDF의 목차와 코드 링크는 내려받은 파일에서, GIF는 PowerPoint 슬라이드 쇼에서 확인할 수 있습니다.
 
 <p align="center">
   <a href="https://youtu.be/G9FgYX6wWyw"><img src="docs/portfolio/Title.png" width="640" alt="Starlight Chronicles 타이틀 화면을 누르면 YouTube 플레이 영상이 열립니다"></a>
@@ -16,49 +16,61 @@
 
 몬스터를 사냥해 얻은 장비를 강화하고, 키운 캐릭터로 혼자 또는 다른 플레이어와 보스에 도전하는 Windows용 2D 횡스크롤 액션 RPG입니다. 메이플스토리의 이동과 성장 방식을 참고한 개인 프로젝트입니다.
 
+- **개발 기간**　2026년 5–12월 · 현재 유지보수 중
 - **개발 환경**　Unity 6000.4.8f1 · C# · Netcode for GameObjects · Lobby · Relay · Google Sheets
 - **기획 자료**　[기획 요약](docs/GAME_DESIGN.md) · [GDD v4.1 통합본](docs/Project_Maple_Legacy_GDD_v4_1_Detailed.pdf) · [개정 부록](docs/Project_Maple_Legacy_GDD_v4_1_Amendment.md)
 - **구현 자료**　[공개 C# 소스 300개](Source/Assets) · [코드 안내](docs/CODE_GUIDE.md) · [Unity 데모](#unity-데모-실행) · [외부 리소스](docs/THIRD_PARTY_RESOURCES.md)
 
 ## AI 활용 사례
 
-### 협동 전투에서 공격 동작을 어디까지 먼저 보여 줄까
+### 협동 보스전에서 참가자 화면의 반응을 앞당긴 방법 · 4, 7–8쪽
 
-방장 화면에서는 자연스러웠던 공격이 참가자 화면에서는 늦게 시작됐습니다. Codex는 입력 직후 참가자 화면에 공격 동작을 먼저 보여 주는 방법을 제안했습니다. 이동 중에 검기를 쏘면 화면에 보이는 캐릭터와 서버가 정한 발사 위치가 어긋날 수 있어, 먼저 표시할 동작을 좁혔습니다.
+참가자 화면에서는 방장보다 공격이 늦게 시작됐습니다. Codex는 입력 직후 공격 자세를 먼저 보여 주자고 제안했습니다. 하지만 이동 중에 검기를 쏘면 캐릭터의 화면상 위치와 서버가 정한 발사 지점이 어긋날 수 있어, **검기를 쏘지 않는 기본 공격**에만 이 방식을 적용했습니다. 공격 실행과 피해는 서버가 판정합니다.
 
-| 검토한 방법 | 결정과 이유 |
+| 검토한 방법 | 적용 범위와 이유 |
 | --- | --- |
-| 공격 동작 먼저 표시 | 검기가 없는 기본 공격의 [준비 자세](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs#L733-L741)만 먼저 보여 줍니다. 공격 실행과 피해는 서버가 확정합니다. |
-| 위치 보간 시간 단축 | 참가자가 직접 조작하는 캐릭터만 [위치 보간 상한](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs#L228-L235)을 0.10초에서 [0.04초](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs#L64)로 낮췄습니다. |
-| 이동 예측과 서버 보정 | 예측 위치가 서버의 판정과 다를 때 위치를 다시 맞추는 처리가 필요해 보류했습니다. |
+| 공격 자세 먼저 표시 | 검기가 없는 [기본 공격의 준비 자세](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs#L733-L741)만 입력 직후 표시했습니다. |
+| 위치 보간 시간 단축 | [참가자 본인의 캐릭터](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs#L228-L235)가 서버 위치를 더 빨리 따라가도록 보간 상한을 0.10초에서 [0.04초](Source/Assets/01_Scripts/Network/NetworkPlayerController.cs#L64)로 낮췄습니다. |
+| 이동 예측과 서버 보정 | 예측한 위치가 서버의 위치와 다를 때 두 위치를 다시 맞추는 처리가 필요해 보류했습니다. |
 
-### 기획부터 재검사까지
+### 퀘스트 보상 조건을 재현하는 에디터 도구 · 13–14쪽
 
-| 발표 자료 | AI에 요청한 작업 | 직접 판단하고 확인한 내용 |
+퀘스트를 검사할 때마다 달팽이 8마리를 사냥하는 과정을 줄이려고 Codex로 에디터 도구를 만들었습니다. ‘숲길의 첫걸음’을 수락하고 [게임의 처치 집계 함수](Source/Assets/01_Scripts/Debug/QuestValidation/Editor/QuestValidationRunner.cs#L566-L571)를 8번 호출하자 진행도는 **0/8에서 8/8**로 바뀌고 보상은 미수령 상태로 남았습니다.
+
+보상 중복 지급 여부는 별도 자동 검사로 확인했습니다. 10골드를 저장하고 보상 7골드를 받은 직후 파일 쓰기를 한 번 막았습니다. 같은 보상을 다시 요청하자 지급이 거절됐고, [저장만 재시도](Source/Assets/01_Scripts/Debug/QuestValidation/Editor/QuestValidationRunner.cs#L729-L773)한 뒤 파일에 17골드와 수령 기록이 남았습니다.
+
+### 게임 기획과 전투 연출, 몬스터 디버깅
+
+| 포트폴리오 | AI로 진행한 작업 | 직접 확인한 내용 |
 | --- | --- | --- |
-| 5–6쪽 · 기획 | 기획서의 캐릭터 참가 조건과 경험치 이월 규칙을 코드와 대조 | [캐릭터 저장 시점](Source/Assets/01_Scripts/Network/NetworkSessionController.cs#L665-L694)과 여러 레벨이 오를 때마다 [초과 경험치의 90%](Source/Assets/01_Scripts/Constants.cs#L81)를 [이월하는 반복문](Source/Assets/01_Scripts/Player/Stat/PlayerStat.cs#L227-L233) 확인 |
-| 9–11쪽 · 전투와 배경 | 보스의 베기 동작을 6장에서 14장으로 세분화하고 채도와 대비를 낮춘 원경 생성 | 전체 동작 0.7초와 타격 시점 0.3초 유지. 기존 발판이 새 배경과 구분되는지 미리보기에서 확인 |
-| 12–14쪽 · 개발 도구 | 몬스터의 탐지 범위와 추적 대상을 표시하고 퀘스트 검사 도구 구현 | [기존 탐지 결과만 읽어 표시](Source/Assets/01_Scripts/Debug/MonsterDetectionDebugger.cs#L19-L62). [에디터에서 저장 실패와 재시도 재현](Source/Assets/01_Scripts/Debug/QuestValidation/Editor/QuestValidationRunner.cs#L729-L773) 후 별도 Unity 자동 검사로 보상 중복 여부 확인 |
-| 15–16쪽 · 저장 복원 | 같은 저장을 불러올 때마다 최대 HP가 400씩 늘어나는 원인 추적 | [직업별 기본 능력치](Source/Assets/01_Scripts/Player/Stat/PlayerStat.cs#L317-L325)부터 다시 계산하도록 변경. 장비 조건을 바꿔 재검사 |
+| 5–6쪽 · 기획 | 기획서의 장비와 경험치 이월 규칙을 코드와 대조 | 보스전 접속 전 [장비와 능력치를 저장](Source/Assets/01_Scripts/Network/NetworkSessionController.cs#L665-L694)합니다. 여러 레벨이 한 번에 올라도 [레벨마다](Source/Assets/01_Scripts/Player/Stat/PlayerStat.cs#L227-L233) 초과 경험치의 [90%](Source/Assets/01_Scripts/Constants.cs#L81)를 이월합니다. |
+| 9–10쪽 · 보스 공격 | 베기 동작의 중간 자세를 생성하고, 부채꼴 공격을 따로 실행 | 베기 이미지를 6장에서 14장으로 늘린 뒤에도 동작 시작 0.3초 후에 한 번만 타격했습니다. 부채꼴 공격은 최종 예고선 5개와 투사체 5발의 방향이 일치했습니다. |
+| 11쪽 · 배경 | 채도와 대비를 낮춘 산과 숲 이미지 생성 | 마을 미리보기에서 잔디 발판과 배경이 구분되는지 살폈습니다. |
+| 12쪽 · 몬스터 탐지 | 추적 대상을 표시하는 디버깅 도구 구현 | 도구가 다시 탐색하지 않도록 [기존 탐지 범위와 현재 대상](Source/Assets/01_Scripts/Debug/MonsterDetectionDebugger.cs#L19-L62)만 읽어 Unity Scene 뷰에 표시했습니다. |
 
 ## 검증 기록
 
-**이동과 점프 · 8쪽**
+### 기본 공격과 이동 반응 · 8쪽
 
-같은 PC에서 Unity Editor와 Player 2를 연결했습니다. 참가자 입력을 Unity에 넣은 뒤 해당 방향으로 0.1유닛 이동할 때까지 설정별로 3회 측정한 중앙값입니다.
+같은 PC에서 Unity Editor와 Player 2를 연결했습니다. 기본 공격은 세 번 모두 입력을 처리한 프레임에 준비 자세가 시작됐고, 서버는 입력 한 번당 공격을 한 번만 실행했습니다.
 
-| 참가자 동작 | 보간 상한 0.10초 | 보간 상한 0.04초 |
+참가자 본인의 위치 보간 상한만 바꿔 중앙값을 비교했습니다. 설정별로 이동과 점프는 각각 3회, 위치 보간은 가로·세로 각 3회씩 총 6회 측정했습니다.
+
+| 측정 구간 | 상한 0.10초 | 상한 0.04초 |
 | --- | ---: | ---: |
-| 좌우 이동 | 127 ms | 98 ms |
-| 점프 | 66 ms | 53 ms |
+| 이동 입력 후 가로로 0.1유닛 이동할 때까지 | 127 ms | 98 ms |
+| 점프 입력 후 세로로 0.1유닛 이동할 때까지 | 66 ms | 53 ms |
+| 서버 위치 변경 후 이동 거리의 90%에 도달할 때까지 | 245.9 ms | 110.8 ms |
 
-키보드 입력과 모니터 표시 시간은 측정 범위에서 제외했습니다. 외부망에서의 반응 시간은 별도 확인이 필요합니다.
+키보드와 모니터에서 발생하는 지연은 제외했습니다. 외부 네트워크 환경에서의 반응 시간은 별도 확인이 필요합니다.
 
-**능력치 복원 · 15–16쪽**
+### 같은 저장 데이터를 불러올 때마다 늘어난 최대 HP · 15–16쪽
 
-장비가 없는 5레벨 캐릭터의 최대 HP가 저장 직전 550에서 2회차 복원 시 950, 3회차에는 1,350으로 증가했습니다. 수정 후 미착용, 일반 장비 3부위, 3단계 강화 장비 3부위에서 2·3회차를 비교한 6건 모두 저장 직전 능력치와 일치했습니다.
+장비가 없는 5레벨 캐릭터의 최대 HP가 저장 직전 **550**에서 2회차 복원 시 **950**, 3회차에는 **1,350**이 됐습니다. Codex로 계산 과정을 추적해 이전 복원에서 이미 반영한 성장분을 다시 더하는 부분을 찾았습니다.
 
-[개발 중 검사 기록](docs/VERIFICATION.md) · [QA 포트폴리오와 통합 보고서](https://github.com/whtjdgh1931/starlight-chronicles-code-samples#검증-기록)
+[직업별 1레벨 능력치](Source/Assets/01_Scripts/Player/Stat/PlayerStat.cs#L317-L325)를 기준으로 성장분과 장비 효과를 한 번씩 더하도록 수정했습니다. 장비 미착용, 일반 장비 3부위, 3단계 강화 장비 3부위의 세 조건에서 2·3회차 복원 결과를 비교했고 **6건 모두 저장 직전 능력치와 일치**했습니다.
+
+[개발 중 검사 기록](docs/VERIFICATION.md) · [QA 포트폴리오](https://github.com/whtjdgh1931/starlight-chronicles-code-samples/blob/main/docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf) · [QA 통합 보고서](https://github.com/whtjdgh1931/starlight-chronicles-code-samples/blob/main/docs/portfolio/Starlight_Chronicles_QA_Report.pdf)
 
 ## 핵심 게임 구현
 
