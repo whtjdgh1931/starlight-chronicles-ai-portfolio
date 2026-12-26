@@ -2,11 +2,11 @@
 
 **AI 활용 게임 개발 포트폴리오 · 조성호 · 1인 기획·개발 · Unity / C#**
 
-**[PDF 보기 · 17쪽](docs/portfolio/Starlight_Chronicles_Portfolio.pdf)** · [PDF 다운로드](docs/portfolio/Starlight_Chronicles_Portfolio.pdf?raw=true) · **[PPTX 다운로드 · 17.0 MB · GIF 3개](docs/portfolio/Starlight_Chronicles_AI_Portfolio.pptx?raw=true)** · [플레이 영상](https://youtu.be/G9FgYX6wWyw) · [Windows 빌드](#게임-실행)
+**[PDF 보기 · 17쪽](docs/portfolio/Starlight_Chronicles_Portfolio.pdf)** · [PDF 다운로드 · 8.0 MB](docs/portfolio/Starlight_Chronicles_Portfolio.pdf?raw=true) · **[PPTX 다운로드 · 17.0 MB · GIF 3개](docs/portfolio/Starlight_Chronicles_AI_Portfolio.pptx?raw=true)** · [플레이 영상](https://youtu.be/G9FgYX6wWyw) · [Windows 빌드](#게임-실행)
 
-협동 보스전에서 참가자의 입력에 더 빠르게 반응하려면 어떤 동작을 먼저 보여 줘도 될까요? **7–8쪽**에는 Codex와 대안을 비교한 대화와 적용 후 측정 결과를, **12–14쪽**에는 몬스터의 추적 대상을 표시하고 퀘스트 보상 조건을 재현하는 도구를 담았습니다.
+협동 보스전에서 참가자가 공격 키를 누르면 어떤 동작까지 먼저 보여 줘도 될까요? **7–8쪽**에는 Codex와 나눈 대화와 기본 공격에만 준비 자세를 먼저 표시한 이유를 담았습니다. **12–14쪽**에서는 몬스터의 추적 대상을 확인하고 퀘스트 보상 조건을 재현하기 위해 만든 도구를 소개합니다.
 
-PDF를 내려받으면 **2쪽 목차**와 본문 상단 메뉴에서 원하는 장으로 이동할 수 있습니다. **3쪽**의 YouTube와 GitHub 로고는 플레이 영상과 기획서·코드로 연결됩니다. GIF는 PowerPoint 슬라이드 쇼에서 재생됩니다.
+PDF를 내려받으면 **2쪽 목차**와 본문 상단 메뉴에서 원하는 장으로 이동할 수 있습니다. **3쪽**의 YouTube와 GitHub 로고는 플레이 영상과 기획서·코드로 연결됩니다. PDF에서는 GIF가 정지 화면으로 표시되며, PowerPoint 슬라이드 쇼에서는 재생됩니다.
 
 <p align="center">
   <a href="https://youtu.be/G9FgYX6wWyw"><img src="docs/portfolio/Title.png" width="640" alt="Starlight Chronicles 타이틀 화면을 누르면 YouTube 플레이 영상이 열립니다"></a>
@@ -25,7 +25,7 @@ PDF를 내려받으면 **2쪽 목차**와 본문 상단 메뉴에서 원하는 �
 
 ### 협동 보스전에서 참가자 화면의 반응을 앞당긴 방법 · 4, 7–8쪽
 
-참가자 화면에서는 방장보다 공격이 늦게 시작됐습니다. Codex는 입력 직후 공격 자세를 먼저 보여 주자고 제안했습니다. 하지만 이동 중에 검기를 쏘면 캐릭터의 화면상 위치와 서버가 정한 발사 지점이 어긋날 수 있어, **검기를 쏘지 않는 기본 공격**에만 이 방식을 적용했습니다. 공격 실행과 피해는 서버가 판정합니다.
+참가자 화면에서 공격이 늦게 시작돼 Codex에 개선 방법을 물었습니다. Codex는 입력 직후 준비 자세를 보여 주자고 제안했습니다. 이동 중에 검기를 쏘면 화면 속 캐릭터의 위치와 서버가 정한 발사 지점이 어긋날 수 있어, **검기가 없는 기본 공격**에만 이 방식을 적용했습니다. 실제 공격과 피해는 서버가 판정합니다.
 
 | 검토한 방법 | 적용 범위와 이유 |
 | --- | --- |
@@ -39,11 +39,12 @@ PDF를 내려받으면 **2쪽 목차**와 본문 상단 메뉴에서 원하는 �
 
 보상 중복 지급 여부는 별도 자동 검사로 확인했습니다. 10골드를 저장하고 보상 7골드를 받은 직후 파일 쓰기를 한 번 막았습니다. 같은 보상을 다시 요청하자 지급이 거절됐고, [저장만 재시도](Source/Assets/01_Scripts/Debug/QuestValidation/Editor/QuestValidationRunner.cs#L729-L773)한 뒤 파일에 17골드와 수령 기록이 남았습니다.
 
-### 게임 기획과 전투 연출, 몬스터 디버깅
+### AI를 활용한 기획 검토와 전투 연출, 개발 도구 제작
 
 | 포트폴리오 | AI로 진행한 작업 | 직접 확인한 내용 |
 | --- | --- | --- |
-| 5–6쪽 · 기획 | 기획서의 장비와 경험치 이월 규칙을 코드와 대조 | 보스전 접속 전 [장비와 능력치를 저장](Source/Assets/01_Scripts/Network/NetworkSessionController.cs#L665-L694)합니다. 여러 레벨이 한 번에 올라도 [레벨마다](Source/Assets/01_Scripts/Player/Stat/PlayerStat.cs#L227-L233) 초과 경험치의 [90%](Source/Assets/01_Scripts/Constants.cs#L81)를 이월합니다. |
+| 5쪽 · 협동 보스전 입장 | 사냥터에서 착용한 장비가 접속 요청에 담기는 과정 추적 | [접속 요청과 저장에 같은 캐릭터 상태](Source/Assets/01_Scripts/Network/NetworkSessionController.cs#L665-L694)를 사용합니다. 장비와 레벨을 저장하지 못하면 접속 준비를 중단합니다. |
+| 6쪽 · 레벨 상승 | 기획서의 경험치 이월 규칙과 구현 비교 | [레벨이 오를 때마다](Source/Assets/01_Scripts/Player/Stat/PlayerStat.cs#L227-L233) 초과 경험치의 [90%](Source/Assets/01_Scripts/Constants.cs#L81)를 이월합니다. 1레벨에서 경험치 300을 받는 예시에서는 3레벨에 도달하고 경험치 54가 남습니다. |
 | 9–10쪽 · 보스 공격 | 베기 동작의 중간 자세를 생성하고, 부채꼴 공격을 따로 실행 | 베기 이미지를 6장에서 14장으로 늘린 뒤에도 동작 시작 0.3초 후에 한 번만 타격했습니다. 부채꼴 공격은 최종 예고선 5개와 투사체 5발의 방향이 일치했습니다. |
 | 11쪽 · 배경 | 채도와 대비를 낮춘 산과 숲 이미지 생성 | 마을 미리보기에서 잔디 발판과 배경이 구분되는지 살폈습니다. |
 | 12쪽 · 몬스터 탐지 | 추적 대상을 표시하는 디버깅 도구 구현 | 도구가 다시 탐색하지 않도록 [기존 탐지 범위와 현재 대상](Source/Assets/01_Scripts/Debug/MonsterDetectionDebugger.cs#L19-L62)만 읽어 Unity Scene 뷰에 표시했습니다. |
@@ -54,7 +55,7 @@ PDF를 내려받으면 **2쪽 목차**와 본문 상단 메뉴에서 원하는 �
 
 같은 PC에서 Unity Editor와 Player 2를 연결했습니다. 기본 공격은 세 번 모두 입력을 처리한 프레임에 준비 자세가 시작됐고, 서버는 입력 한 번당 공격을 한 번만 실행했습니다.
 
-참가자 본인의 위치 보간 상한만 바꿔 중앙값을 비교했습니다. 설정별로 이동과 점프는 각각 3회, 위치 보간은 가로·세로 각 3회씩 총 6회 측정했습니다.
+참가자 본인의 위치 보간 상한만 바꿔 중앙값을 비교했습니다. 설정별로 이동과 점프는 각각 3회, 위치 보간은 가로·세로 각 3회씩 총 6회 측정했습니다. 이동 반응은 **29 ms**, 점프 반응은 **13 ms** 빨라졌습니다.
 
 | 측정 구간 | 상한 0.10초 | 상한 0.04초 |
 | --- | ---: | ---: |
@@ -66,15 +67,15 @@ PDF를 내려받으면 **2쪽 목차**와 본문 상단 메뉴에서 원하는 �
 
 ### 같은 저장 데이터를 불러올 때마다 늘어난 최대 HP · 15–16쪽
 
-장비가 없는 5레벨 캐릭터의 최대 HP가 저장 직전 **550**에서 2회차 복원 시 **950**, 3회차에는 **1,350**이 됐습니다. Codex로 계산 과정을 추적해 이전 복원에서 이미 반영한 성장분을 다시 더하는 부분을 찾았습니다.
+장비가 없는 5레벨 캐릭터에 같은 저장 데이터를 반복해서 적용했습니다. 최대 HP가 저장 직전 **550**에서 2회차 복원 시 **950**, 3회차에는 **1,350**이 됐습니다. Codex로 계산 과정을 추적해 이전 복원에서 이미 반영한 성장분을 다시 더하는 부분을 찾았습니다.
 
-[직업별 1레벨 능력치](Source/Assets/01_Scripts/Player/Stat/PlayerStat.cs#L317-L325)를 기준으로 성장분과 장비 효과를 한 번씩 더하도록 수정했습니다. 장비 미착용, 일반 장비 3부위, 3단계 강화 장비 3부위의 세 조건에서 2·3회차 복원 결과를 비교했고 **6건 모두 저장 직전 능력치와 일치**했습니다.
+[직업별 1레벨 능력치](Source/Assets/01_Scripts/Player/Stat/PlayerStat.cs#L317-L325)를 기준으로 성장분과 장비 효과를 한 번씩 더하도록 수정했습니다. 장비 미착용, 일반 장비 3부위, 3단계 강화 장비 3부위의 세 조건에서 2·3회차 복원 결과를 비교했고 **6건 모두 저장 직전 능력치와 일치**했습니다. 수정 후 로그에는 회차별 최대 HP 수치 없이 통과 여부만 기록됐습니다.
 
 [개발 중 검사 기록](docs/VERIFICATION.md) · [QA 포트폴리오](https://github.com/whtjdgh1931/starlight-chronicles-code-samples/blob/main/docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf) · [QA 통합 보고서](https://github.com/whtjdgh1931/starlight-chronicles-code-samples/blob/main/docs/portfolio/Starlight_Chronicles_QA_Report.pdf)
 
 ## 핵심 게임 구현
 
-[협동 입력과 서버 판정](01-coop-input.md) · [보스 공격 예고와 발사 경로](02-boss-telegraph.md) · [전투 보상 저장과 재시도](03-battle-result-save.md) · [클라이언트 개발 포트폴리오](https://github.com/whtjdgh1931/starlight-chronicles-code-samples) · [세 프로젝트 통합 포트폴리오 · PDF 55쪽](https://github.com/whtjdgh1931/starlight-chronicles-code-samples/blob/main/docs/portfolio/Jo_Seongho_Combined_Portfolio.pdf)
+[협동 입력과 서버 판정](01-coop-input.md) · [보스 공격 예고와 발사 경로](02-boss-telegraph.md) · [전투 보상 저장과 재시도](03-battle-result-save.md) · [클라이언트 개발 포트폴리오 · PDF 21쪽](https://github.com/whtjdgh1931/starlight-chronicles-code-samples/blob/main/docs/portfolio/Starlight_Chronicles_Client_Portfolio.pdf) · [세 프로젝트 통합 포트폴리오 · PDF 55쪽](https://github.com/whtjdgh1931/starlight-chronicles-code-samples/blob/main/docs/portfolio/Jo_Seongho_Combined_Portfolio.pdf)
 
 ## 게임 실행
 
