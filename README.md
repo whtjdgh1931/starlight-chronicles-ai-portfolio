@@ -1,19 +1,20 @@
 # Starlight Chronicles
 
-**AI 활용 게임 개발 포트폴리오 · 조성호 · 1인 기획·개발 · Unity / C#**
+**AI 활용 게임 개발 · 게임 QA**  |  조성호 · 개인 프로젝트 · Unity / C# · Windows
 
 | 포트폴리오 | 주요 사례 | PDF | PowerPoint |
 | --- | --- | --- | --- |
-| **AI 활용 게임 개발** | 입력 지연 개선안 비교, 퀘스트 검사 도구 제작, 저장 오류 분석 | [보기 · 17쪽](docs/portfolio/Starlight_Chronicles_Portfolio.pdf) · [다운로드 · 8.0 MB](docs/portfolio/Starlight_Chronicles_Portfolio.pdf?raw=true) | [PPTX 17.0 MB · GIF 3개](docs/portfolio/Starlight_Chronicles_AI_Portfolio.pptx?raw=true) |
-| **게임 QA** | 저장 복원 오류 재현, 회피·피격 판정, 방장과 참가자의 체력 표시 비교 | [보기 · 23쪽](https://github.com/whtjdgh1931/starlight-chronicles-code-samples/blob/main/docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf) · [다운로드 · 7.3 MB](https://github.com/whtjdgh1931/starlight-chronicles-code-samples/blob/main/docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf?raw=true) | [PPTX 11.2 MB · GIF 1개](https://github.com/whtjdgh1931/starlight-chronicles-code-samples/blob/main/docs/portfolio/Starlight_Chronicles_QA_Portfolio.pptx?raw=true) |
+| [**AI 활용 게임 개발**](#ai-활용-사례) | 입력 지연 개선안 비교, 퀘스트 검사 도구 제작, 저장 오류 분석 | [보기 · 17쪽](docs/portfolio/Starlight_Chronicles_Portfolio.pdf) · [다운로드 · 8.0 MB](docs/portfolio/Starlight_Chronicles_Portfolio.pdf?raw=true) | [PPTX 17.0 MB · GIF 3개](docs/portfolio/Starlight_Chronicles_AI_Portfolio.pptx?raw=true) |
+| [**게임 QA**](#게임-qa) | 저장 복원 오류 재현, 회피·피격 판정, 보스 체력 표시 동기화 | [보기 · 23쪽](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf) · [다운로드 · 7.3 MB](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf?raw=true) | [PPTX 11.2 MB · GIF 1개](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pptx?raw=true) |
+| **QA 통합 보고서** | 결함 재현 절차, 수정 전후 비교, 검사 로그 | [보기 · 7쪽](docs/portfolio/Starlight_Chronicles_QA_Report.pdf) · [다운로드 · 1.8 MB](docs/portfolio/Starlight_Chronicles_QA_Report.pdf?raw=true) | — |
 
-[QA 통합 보고서 · PDF 7쪽](https://github.com/whtjdgh1931/starlight-chronicles-code-samples/blob/main/docs/portfolio/Starlight_Chronicles_QA_Report.pdf) · [플레이 영상](https://youtu.be/G9FgYX6wWyw) · [Windows 빌드](#게임-실행)
+[AI 활용 사례](#ai-활용-사례) · [QA 검사 결과](#게임-qa) · [플레이 영상](https://youtu.be/G9FgYX6wWyw) · [Windows 빌드](#게임-실행) · [Unity 데모](#unity-데모-실행)
 
 협동 보스전에서 참가자가 공격 키를 누르면 어떤 동작까지 먼저 보여 줘도 될까요? **AI 7–8쪽**에는 Codex와 나눈 대화와 기본 공격에만 준비 자세를 먼저 표시한 이유를 담았습니다.
 
 **AI 13쪽**에서는 Codex로 만든 에디터 도구로 퀘스트 완료 조건을 재현합니다. **QA 9–10쪽**에서는 보상 지급 직후 저장이 실패했을 때 같은 보상을 두 번 받을 수 있는지 확인했습니다.
 
-두 PDF 모두 내려받으면 2쪽 목차와 상단 메뉴에서 원하는 장으로 이동할 수 있습니다. GIF는 PowerPoint 슬라이드 쇼에서 재생됩니다.
+두 포트폴리오의 PDF를 내려받으면 2쪽 목차와 상단 메뉴에서 원하는 장으로 이동할 수 있습니다. GIF는 PowerPoint 슬라이드 쇼에서 재생됩니다.
 
 <p align="center">
   <a href="https://youtu.be/G9FgYX6wWyw"><img src="docs/portfolio/Title.png" width="640" alt="Starlight Chronicles 타이틀 화면을 누르면 YouTube 플레이 영상이 열립니다"></a>
@@ -78,7 +79,40 @@
 
 [직업별 1레벨 능력치](Source/Assets/01_Scripts/Player/Stat/PlayerStat.cs#L317-L325)를 기준으로 성장분과 장비 효과를 한 번씩 더하도록 수정했습니다. 장비 미착용, 일반 장비 3부위, 3단계 강화 장비 3부위의 세 조건에서 2·3회차 복원 결과를 비교했고 **6건 모두 저장 직전 능력치와 일치**했습니다. 수정 후 로그에는 회차별 최대 HP 수치 없이 통과 여부만 기록됐습니다.
 
-저장 오류의 원인과 수정 과정은 **AI 15–16쪽**, 재현 절차와 장비별 재검사 결과는 [QA 5–8쪽](https://github.com/whtjdgh1931/starlight-chronicles-code-samples/blob/main/docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf)에서 확인할 수 있습니다. [개발 중 검사 기록](docs/VERIFICATION.md)에도 결과를 정리했습니다.
+재현 절차와 장비별 비교 결과는 [QA 포트폴리오 5–8쪽](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf)과 [개발 중 검사 기록](docs/VERIFICATION.md)에서 확인할 수 있습니다.
+
+## 게임 QA
+
+[QA 포트폴리오 · PDF 23쪽](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pdf) · [PowerPoint 다운로드](docs/portfolio/Starlight_Chronicles_QA_Portfolio.pptx?raw=true) · [통합 보고서 · PDF 7쪽](docs/portfolio/Starlight_Chronicles_QA_Report.pdf)
+
+개인 프로젝트에서 저장 데이터를 다시 읽을 때의 능력치, 투사체의 피해 판정, 협동 보스전의 체력 표시를 검사했습니다. 보고서에는 각 문제를 재현한 조건과 수정 전후의 기록을 담았습니다.
+
+| 검사 대상 | 관찰 결과와 판정 | QA 포트폴리오 | 통합 보고서 |
+| --- | --- | --- | --- |
+| 저장 데이터 반복 복원 | 같은 캐릭터에 저장 데이터를 반복 적용하자 최대 HP가 550에서 950, 1,350으로 늘었습니다. 수정 후 장비 조건 3가지에서 2·3회차를 비교한 6건 모두 저장 직전 능력치와 일치했습니다. | 5–8쪽 | 1–2쪽, 6쪽 |
+| 부채꼴 공격 | 투사체 5발의 방향이 각각 마지막 예고선과 일치했습니다. 예고 중에는 HP가 유지됐고, 발사 0.504초 뒤 첫 충돌에서 HP가 줄었습니다. | 13–17쪽 | 3–4쪽, 7쪽 |
+| 협동 보스전 체력 표시 | 방장 쪽에서만 보스 최대 HP를 낮추자 두 화면의 체력 비율이 달라졌습니다. [서버의 현재 HP와 최대 HP를 함께 반영](Source/Assets/01_Scripts/Network/NetworkBossController.cs#L334-L337)한 뒤, 화면이 안정된 5개 시점을 두 차례 비교했습니다. **10회 모두 비율과 막대 수가 일치**했습니다. | 18–21쪽 | 5쪽 |
+
+### 부채꼴 공격의 피해 판정 · QA 15–16쪽
+
+| 검사 방법 | 확인 조건 | 결과 |
+| --- | --- | --- |
+| 직접 플레이 · 16쪽 상단 | 투사체를 피한 경우와 맞은 경우를 서로 다른 공격에서 확인 | 회피 시 HP 2,430 유지 · 피격 시 2,040 → 1,933 (피해 107) |
+| Unity 자동 검사 · 15쪽 | 캐릭터를 탄도 밖에 고정하고 투사체 5발이 생성돼 모두 회수될 때까지 관찰 | 충돌 0회 · HP 1,000 유지 |
+| Codex 조작·촬영 · 16쪽 하단 | 1레벨 캐릭터로 보스와의 거리를 같게 맞춘 뒤 점프 회피와 제자리 피격을 각각 시연 | 회피 시 HP 1,000 유지 · 피격 시 1,000 → 888 (피해 112) |
+
+16쪽 하단의 두 장면은 판정 방식을 보여 주기 위해 별도로 촬영했습니다. 수동 검사 결과에는 직접 플레이한 기록만 포함했습니다.
+
+### 협동 보스전에서 두 화면을 비교한 시점
+
+수정 후 재검사에서는 같은 PC에서 Unity Main Editor와 Player 2를 실행했습니다. 보스의 최대 HP를 방장 쪽은 500, 참가자 쪽은 2,000으로 설정했습니다. 아래는 각 시점에 화면이 안정된 뒤 읽은 값입니다.
+
+| 화면 | 입장 | 방장 공격 | 참가자 공격 | 연속 공격 | 재접속 후 재입장 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 방장 | 100% | 83% | 65% | 30% | 100% |
+| 참가자 | 100% | 83% | 65% | 30% | 100% |
+
+방장 공격 직후의 HP는 412.5 / 500입니다. 게임에서 82.5%를 올림해 83%로 표시합니다. 외부망에서의 동작과 전송 직후 두 화면 사이의 지연은 측정하지 않았습니다.
 
 ## 핵심 게임 구현
 
